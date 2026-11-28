@@ -28,9 +28,9 @@ my $features = do { local $/; <$curl_version> };
 close $curl_version;
 plan skip_all => 'curl was built without HTTP/3' unless $features =~ /^Features:.*\bHTTP3\b/m;
 
-my $cert = 't/fixtures/cert.crt';
-my $key  = 't/fixtures/cert.key';
-BAIL_OUT('bundled TLS fixtures are missing from t/fixtures')
+my $cert = 't-http3/fixtures/cert.crt';
+my $key  = 't-http3/fixtures/cert.key';
+BAIL_OUT('bundled TLS fixtures are missing from t-http3/fixtures')
     unless -f $cert && -f $key;
 plan skip_all => 'fork is required for curl integration' unless $Config::Config{d_fork};
 

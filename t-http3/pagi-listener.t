@@ -16,9 +16,9 @@ BEGIN {
 use Net::Quiche;
 use Socket qw(inet_aton pack_sockaddr_in);
 
-my $cert = 't/fixtures/cert.crt';
-my $key  = 't/fixtures/cert.key';
-BAIL_OUT('bundled TLS fixtures are missing from t/fixtures')
+my $cert = 't-http3/fixtures/cert.crt';
+my $key  = 't-http3/fixtures/cert.key';
+BAIL_OUT('bundled TLS fixtures are missing from t-http3/fixtures')
     unless -f $cert && -f $key;
 
 my $server = PAGI::Server::HTTP3->new(

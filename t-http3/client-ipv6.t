@@ -23,9 +23,9 @@ my $probe = IO::Socket::IP->new(
 plan skip_all => 'IPv6 loopback is not available' unless $probe;
 $probe->close;
 
-my $cert = 't/fixtures/cert.crt';
-my $key  = 't/fixtures/cert.key';
-BAIL_OUT('bundled TLS fixtures are missing from t/fixtures')
+my $cert = 't-http3/fixtures/cert.crt';
+my $key  = 't-http3/fixtures/cert.key';
+BAIL_OUT('bundled TLS fixtures are missing from t-http3/fixtures')
     unless -f $cert && -f $key;
 
 my %transport = (
