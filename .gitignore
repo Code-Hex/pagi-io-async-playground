@@ -1,0 +1,7 @@
+/local/
+/03-http3-demo/recordings/
+/.DS_Store
+**/.DS_Store
+*.swp
+*.swo
+.env
